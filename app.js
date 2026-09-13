@@ -740,7 +740,7 @@ backToVstavekButton.addEventListener("click", () => {
 // ─── Mere prostora + ponudba ──────────────────────────────────────────────────
 
 const WEB3FORMS_ACCESS_KEY = import.meta.env.PK_WEB3FORMS_KEY ?? "";
-const PONUDBA_EMAIL = "colnar.brin3@gmail.com";
+const PONUDBA_EMAIL = "zan.colnar@peci-keramika.si";
 
 const mereStep = document.querySelector('[data-step="mere-prostora"]');
 const ponudbaStep = document.querySelector('[data-step="ponudba"]');

@@ -272,7 +272,7 @@ values. The preview image is whatever the last step was showing (`currentPreview
 ### E-mail delivery
 
 Submitting POSTs JSON to the [Web3Forms](https://web3forms.com) API; Web3Forms delivers to
-the address the access key was registered with — **colnar.brin3@gmail.com**. The payload
+the address the access key was registered with — **zan.colnar@peci-keramika.si**. The payload
 carries a preformatted plain-text `message` (see `buildPonudbaText()`) plus each field
 individually, `replyto` set to the customer's address, and an empty `botcheck` honeypot.
 
