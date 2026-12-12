@@ -1,4 +1,4 @@
-import { facade } from "./facades.mjs";
+import { benchPanels, facade, sidePanels } from "./facades.mjs";
 import { options } from "./configuration.mjs";
 
 function random(x, y) {
@@ -29,7 +29,8 @@ function texture(material, x, y, stagger) {
   }
   const row = Math.floor(y / 23);
   const column = x + (stagger && row % 2 ? 19 : 0);
-  if (column % 38 < .65 || y % 23 < .65) return -50;
+  const grout = ((column % 38) + 38) % 38;
+  if (grout < .65 || y % 23 < .65) return -50;
   return random(Math.floor(column / 38), row) * 13 + grain * 3 - 6;
 }
 
@@ -50,25 +51,32 @@ export function paintSample(canvas, material, { tone, pattern }) {
   ctx.putImageData(pixels, 0, 0);
 }
 
-function panel(ctx, area, scale, config) {
+function panel(ctx, area, scale, config, { wrapFrom, front = area } = {}) {
   const [left, right, y1, y2, bottom1, bottom2] = area;
-  const width = Math.round((right - left) * scale.x);
+  const start = Math.round(left * scale.x);
+  const width = Math.round(right * scale.x) - start;
   const top = Math.floor(Math.min(y1, y2) * scale.y);
   const height = Math.ceil(Math.max(bottom1, bottom2) * scale.y) - top;
-  const start = Math.round(left * scale.x);
   const pixels = ctx.getImageData(start, top, width, height);
   const rgb = color(config.tone);
   for (let x = 0; x < width; x++) {
     const ratio = x / width;
     const low = bottom1 + (bottom2 - bottom1) * ratio;
     const high = y1 + (y2 - y1) * ratio;
+    // Continue the front's texture at the corner and compress its depth
+    // along the receding side. Both edges share the same grout heights.
+    const u = wrapFrom ? wrapFrom + ratio * 52 : left - front[0] + x / scale.x;
+    const across = (wrapFrom || u) / (front[1] - front[0]);
+    const verticalScale = wrapFrom ? (bottom1 - y1) / (low - high) : 1;
     for (let y = 0; y < height; y++) {
       const row = (y + top) / scale.y;
-      if (row < high || row > low) continue;
+      if (row < high || row >= low) continue;
       const i = 4 * (y * width + x);
       const light = pixels.data[i + 1];
       if (light < 100) continue;
-      const detail = texture(config.material, x / scale.x, row - ratio * (row * .06 - 6), config.pattern === "zamik");
+      const frontRow = wrapFrom ? y1 + (row - high) * verticalScale : row;
+      const v = frontRow - across * (frontRow * .06 - 6);
+      const detail = texture(config.material, u, v, config.pattern === "zamik");
       for (let c = 0; c < 3; c++) {
         pixels.data[i+c] = (rgb[c] + detail) * (pixels.data[i+c] / 245);
       }
@@ -85,14 +93,31 @@ export function paintFinish(canvas, source, config) {
   ctx.drawImage(source, 0, 0);
   const [face, opening, shelf, niche] = facade(config);
   const [left, right, y1, y2, bottom1, bottom2] = face;
-  if (shelf) panel(ctx, [shelf[0], shelf[1], y1, y2, shelf[2], shelf[2]], scale, config);
+  if (shelf) {
+    // The top edge of the dark shelf slopes by up to 1.5 grid units.
+    // Extend into the dark pixels, which panel() leaves untouched.
+    const edge = shelf[2] + 1.5;
+    panel(ctx, [shelf[0], shelf[1], y1, y2, edge, edge], scale, config);
+  }
   panel(ctx, [left, right, shelf?.[3] ?? y1, shelf?.[3] ?? y2, bottom1, bottom2], scale, config);
+  for (const side of sidePanels(config)) {
+    const front = shelf && side[0] === shelf[1] ? shelf : face;
+    panel(ctx, side, scale, config, { front, wrapFrom: front[1] - front[0] });
+  }
+  const bench = benchPanels(config);
+  if (bench) {
+    const { front, side } = bench;
+    const [a, b, topLeft, topRight, lowLeft, lowRight] = front;
+    // Cover the anti-aliased seat edge, retaining the dark slab and logs.
+    panel(ctx, [a, b, topLeft - 1.5, topRight - 1.5, lowLeft, lowRight], scale, config, { front: face });
+    if (side) panel(ctx, side, scale, config, { front: face, wrapFrom: b - left });
+  }
 
   // Restore glass, flames and logs from the untouched source.
   ctx.save();
   ctx.scale(scale.x, scale.y);
   ctx.beginPath();
-  for (const [a,b,c,d,e=300,f=300] of [opening, niche].filter(Boolean)) {
+  for (const [a,b,c,d,e=300,f=300] of [opening, niche, bench?.logs].filter(Boolean)) {
     ctx.moveTo(a,c);
     ctx.lineTo(b,d);
     ctx.lineTo(b,f);

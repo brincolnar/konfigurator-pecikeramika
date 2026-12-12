@@ -11,10 +11,10 @@ Po spremembi izvornih izrisov jih ponovno pripravite z `npm run previews`.
 Posebnost osnovnega ravnega kamina z drvi spodaj in brez vidnih rešetk je
 opisana v `scripts/previews.mjs`. Gre za ponazoritev iz obstoječega izrisa.
 
-V drugem koraku je mogoče na čelni oblogi ponazoriti štiri materiale in pet
+V drugem koraku je mogoče na sprednji in desni strani kamina ponazoriti štiri materiale in pet
 odtenkov. Vzorci so informativni. Modul `finishes.js` jih izriše v brskalniku
 nad osnovno sliko. Če se spremeni izrez ali vsebina CAD izrisa, preverite
-koordinate obloge, police, kurišča in niše v `facades.mjs` na mreži 300 × 300.
+koordinate obloge, desne stranice, police, kurišča, klopice in niše v `facades.mjs` na mreži 300 × 300.
 Pri belem ometu vodi povezava neposredno na izvirni WebP, pri drugih
 izvedbah pa parameter `izris` v konfiguratorju obnovi izbiro brez kontaktnih
 podatkov ali mer.

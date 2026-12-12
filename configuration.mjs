@@ -68,7 +68,7 @@ export function summary(config) {
   return {
     "Tip kamina": options.type[config.type][0],
     Oblika: options.shape[config.shape][0],
-    "Čelna obloga": options.material[config.material][0],
+    Obloga: options.material[config.material][0],
     Odtenek: options.tone[config.tone][0],
     ...config.material === "keramika" && { "Postavitev ploščic": options.pattern[config.pattern][0] },
     Vstavek: "Standardni vstavek",

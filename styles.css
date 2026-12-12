@@ -179,7 +179,7 @@ body:has(dialog[open]) { overflow: hidden }
   nav b { width: 26px; height: 26px; font-size: .73rem }
   nav button:not(:last-child)::after { margin: 0 5px 0 0 }
   .workspace { display: block; padding-bottom: calc(100px + env(safe-area-inset-bottom)) }
-  .scene { top: 0; z-index: 1; height: clamp(178px, 30dvh, 328px); box-shadow: 0 -18px var(--paper) }
+  .scene { top: 0; z-index: 1; height: clamp(178px, 30dvh, 328px) }
   #preview, #surface { object-position: center 78% }
   body:not([data-step="0"]) :is(#preview, #surface) { object-fit: contain }
   .caption { display: none }

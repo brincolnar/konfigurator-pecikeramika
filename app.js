@@ -4,7 +4,7 @@ import { attachmentsEnabled, clearError, inquiry, readFields, send, validate } f
 
 const steps = [
   ["Tip kamina", "Izberite tip kamina", "S katere strani želite opazovati ogenj?", "Nadaljuj na oblogo"],
-  ["Obloga", "Oblika in obloga", "Izberite obliko in videz čelne obloge. Standardni vstavek je vključen.", "Nadaljuj na dodatke"],
+  ["Obloga", "Oblika in obloga", "Izberite obliko in videz obloge kamina. Standardni vstavek je vključen.", "Nadaljuj na dodatke"],
   ["Dodatki", "Prilagodite podrobnosti", "Položaj drv izberite glede na pogled od spredaj.", "Nadaljuj na prostor"],
   ["Prostor", "Opišite svoj prostor", "Mere nam pomagajo pri načrtovanju. Obvezna polja so označena z *.", "Preglej konfiguracijo"],
   ["Povpraševanje", "Pošljite povpraševanje", "Preverite izbiro in vnesite kontaktne podatke. Ponudbo vam pripravimo po meri in pošljemo po e-pošti. * Obvezno polje.", "Pošlji povpraševanje"],
@@ -84,7 +84,7 @@ function renderPreview() {
     }
   }
   $("#model").textContent = values["Tip kamina"];
-  $("#finish").textContent = [values.Oblika, values["Čelna obloga"], values.Odtenek].join(" · ");
+  $("#finish").textContent = [values.Oblika, values.Obloga, values.Odtenek].join(" · ");
   if (image.getAttribute("src") !== preview(config)) {
     surface.hidden = true;
     $("#image-error").hidden = true;
@@ -128,7 +128,7 @@ function go(index) {
   if (step === 1) {
     if (config.type === "tristranski") $("#guide").textContent = "Tristranski kamin je na voljo v osnovni izvedbi s standardnim vstavkom.";
     if (config.type !== "tristranski") group("shape", "Oblika kamina");
-    group("material", "Material čelne obloge");
+    group("material", "Material obloge");
     group("tone", "Odtenek");
     group("pattern", "Postavitev ploščic");
     const hint = document.createElement("p");
