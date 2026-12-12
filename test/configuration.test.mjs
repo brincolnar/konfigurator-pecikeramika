@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import sharp from "sharp";
-import { available, defaults, preview, roomSummary, select, summary } from "../configuration.mjs";
+import { available, defaults, parsePreview, preview, previewLink, roomSummary, select, summary } from "../configuration.mjs";
+import { facade } from "../facades.mjs";
 
 test("All supported combinations have a complete recap and decodable preview", async () => {
   const sources = new Set();
@@ -9,8 +10,11 @@ test("All supported combinations have a complete recap and decodable preview", a
     for (const shape of available({ type }, "shape")) {
       for (const vents of available({ type, shape }, "vents")) {
         for (const wood of available({ type, shape }, "wood")) {
-          const config = { type, shape, vents, wood };
+          const config = { ...defaults, type, shape, vents, wood };
           const src = preview(config);
+          const [face, opening] = facade(config);
+          assert.ok(face[0] <= opening[0] && face[1] >= opening[1]);
+          assert.ok(face[2] <= opening[2] && face[4] > opening[4]);
           assert.ok(Object.values(summary(config)).every(Boolean));
           await sharp("public" + src).resize(32).toBuffer();
           sources.add(src);
@@ -20,6 +24,20 @@ test("All supported combinations have a complete recap and decodable preview", a
   }
   assert.equal(sources.size, 36);
   assert.ok(sources.has("/predogledi/ravni-osnovna-skriti-spodaj.webp"));
+});
+
+test("A finish preview can be reopened without embedding personal data", () => {
+  const origin = "https://example.com";
+  assert.equal(previewLink(defaults, origin), origin + preview(defaults));
+  const config = { ...defaults, material: "keramika", tone: "glina", pattern: "zamik", shape: "polica" };
+  const link = new URL(previewLink({ ...config, ime: "Test", epasta: "test@example.com" }, origin));
+  assert.deepEqual(parsePreview(link.searchParams.get("izris")), config);
+  assert.ok(!link.href.includes("test"));
+  assert.equal(summary(config)["Postavitev ploščic"], "Z zamikom");
+  assert.ok(!("Postavitev ploščic" in summary(select(config, "material", "omet"))));
+  assert.equal(parsePreview("tristranski-polica-vidni-brez-omet-siva-ravno"), null);
+  assert.equal(parsePreview("ravni-osnovna-vidni-brez-omet-invalid-ravno"), null);
+  assert.equal(parsePreview(null), null);
 });
 
 test("Changing type preserves compatible settings and clears unsupported ones", () => {

@@ -10,9 +10,18 @@ export const options = {
   },
   vents: { vidni: ["Vidni"], skriti: ["Brez vidnih rešetk"] },
   wood: { brez: ["Brez niše"], levo: ["Levo"], desno: ["Desno"], spodaj: ["Spodaj"] },
+  material: { omet: ["Omet"], beton: ["Beton"], kamen: ["Kamen"], keramika: ["Keramika"] },
+  tone: {
+    bela: ["Bela", "#f7f6f3"], pesek: ["Peščena", "#d9c4a8"], siva: ["Siva", "#aaa9a5"],
+    glina: ["Glinena", "#ba7458"], antracit: ["Antracit", "#494a4d"],
+  },
+  pattern: { ravno: ["Ravna"], zamik: ["Z zamikom"] },
 };
 
-export const defaults = { type: "ravni", shape: "osnovna", vents: "vidni", wood: "brez" };
+export const defaults = {
+  type: "ravni", shape: "osnovna", vents: "vidni", wood: "brez",
+  material: "omet", tone: "bela", pattern: "ravno",
+};
 
 export function available(config, group) {
   const { type, shape } = config;
@@ -34,10 +43,34 @@ export function select(config, group, value) {
 export const preview = ({ type, shape, vents, wood }) =>
   "/predogledi/" + [type, shape, vents, wood].join("-") + ".webp";
 
+export const isPlain = config => config.material === "omet" && config.tone === "bela";
+
+export function previewLink(config, origin) {
+  if (isPlain(config)) return new URL(preview(config), origin).href;
+  const url = new URL("/", origin);
+  url.searchParams.set("izris", Object.keys(defaults).map(key => config[key]).join("-"));
+  return url.href;
+}
+
+export function parsePreview(value) {
+  const parts = value?.split("-");
+  const keys = Object.keys(defaults);
+  if (parts?.length !== keys.length) return null;
+  const config = { ...defaults };
+  for (const [index, key] of keys.entries()) {
+    if (!available(config, key).includes(parts[index])) return null;
+    config[key] = parts[index];
+  }
+  return config;
+}
+
 export function summary(config) {
   return {
     "Tip kamina": options.type[config.type][0],
     Oblika: options.shape[config.shape][0],
+    "Čelna obloga": options.material[config.material][0],
+    Odtenek: options.tone[config.tone][0],
+    ...config.material === "keramika" && { "Postavitev ploščic": options.pattern[config.pattern][0] },
     Vstavek: "Standardni vstavek",
     Zračniki: options.vents[config.vents][0],
     "Prostor za drva": options.wood[config.wood][0],

@@ -60,7 +60,8 @@ nav button:enabled:hover span { text-decoration: underline }
   overflow: hidden;
   border-radius: 8px;
 }
-#preview { width: 100%; height: 100%; object-fit: cover; object-position: 50% 59%; display: block }
+#preview, #surface { width: 100%; height: 100%; object-fit: cover; object-position: 50% 59%; display: block }
+#surface { position: absolute; inset: 0 }
 .expand {
   position: absolute; top: 18px; right: 18px; width: 44px; height: 44px;
   background: var(--paper); border-radius: 4px; box-shadow: var(--shadow); justify-content: center;
@@ -112,7 +113,7 @@ details[open] summary::after { transform: rotate(225deg) }
 dl { display: grid; grid-template-columns: 42% 1fr; gap: 9px; padding: 0 0 20px; font-size: .855rem }
 dt, .privacy { color: var(--muted) }
 dd { text-align: right; font-weight: 600 }
-.actions { gap: 12px; padding-top: 16px; border-top: 1px solid var(--line) }
+.actions { gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); position: sticky; bottom: 0; background: var(--paper); z-index: 2 }
 .actions button { border-radius: 4px; justify-content: center; height: 54px; font-weight: 700; transition: background .18s }
 .primary { flex: 1; color: var(--paper); background: var(--red); gap: 14px }
 .primary:enabled:hover { background: var(--dark-red) }
@@ -179,8 +180,8 @@ body:has(dialog[open]) { overflow: hidden }
   nav button:not(:last-child)::after { margin: 0 5px 0 0 }
   .workspace { display: block; padding-bottom: calc(100px + env(safe-area-inset-bottom)) }
   .scene { top: 0; z-index: 1; height: clamp(178px, 30dvh, 328px); box-shadow: 0 -18px var(--paper) }
-  #preview { object-position: center 78% }
-  body:not([data-step="0"]) #preview { object-fit: contain }
+  #preview, #surface { object-position: center 78% }
+  body:not([data-step="0"]) :is(#preview, #surface) { object-fit: contain }
   .caption { display: none }
   .expand { right: 10px; top: 10px; width: 42px; height: 42px }
   #config { padding-top: 18px }
@@ -203,7 +204,6 @@ body:has(dialog[open]) { overflow: hidden }
   .actions button { height: 48px; font-size: .93rem }
   #back { width: 48px }
   body:is([data-step="3"],[data-step="4"],[data-step="5"]) .scene { position: relative; height: 200px }
-  body:is([data-step="3"],[data-step="4"],[data-step="5"]) #preview { object-fit: cover; object-position: center 82% }
   body:is([data-step="0"],[data-step="1"],[data-step="2"]) .options label { scroll-margin-top: 32dvh }
   html { scroll-padding-bottom: 100px }
 }
@@ -219,4 +219,31 @@ body:has(dialog[open]) { overflow: hidden }
 }
 @media (max-height: 540px) {
   .scene { position: relative }
+}
+.shape, .pattern { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.shape label, .pattern label { padding: 10px; gap: 8px; min-height: 46px }
+.shape img { width: 50px; height: 54px }
+.shape strong, .pattern strong { font-size: .86rem }
+.shape span span { display: none }
+.material, .tone, .pattern { margin-top: 21px; gap: 8px }
+.material { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+.tone { grid-template-columns: repeat(5, minmax(0, 1fr)) }
+:is(.material,.tone) label { flex-direction: column; padding: 6px 4px 8px; gap: 5px; justify-content: center; border-radius: 5px }
+:is(.material,.tone) strong { font-size: .78rem; font-weight: 600 }
+:is(.material,.tone) i { display: none }
+:is(.material,.tone) :checked ~ i { display: grid; width: 16px; height: 16px; position: absolute; top: 4px; right: 4px }
+:is(.material,.tone) :checked ~ i::after { width: 7px; height: 4px }
+.material canvas { width: 100%; height: 42px; border-radius: 3px; border: 1px solid #0001 }
+.tone b { width: 32px; height: 32px; border-radius: 50%; border: 1px solid #0002 }
+.samples-note { font-size: .8rem; color: var(--muted); line-height: 1.5; margin-top: 16px }
+@media (max-width: 1020px) {
+  .shape img { width: 35px; height: 46px }
+  .shape label, .pattern label { padding: 6px; gap: 6px }
+  .shape strong, .pattern strong { font-size: .78rem }
+  .material, .tone { gap: 5px }
+  :is(.material,.tone) strong { font-size: .71rem }
+}
+@media (max-width: 380px) {
+  .tone { grid-template-columns: repeat(3, 1fr) }
+  .shape img { display: none }
 }
