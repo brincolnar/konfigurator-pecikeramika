@@ -1,5 +1,13 @@
 # Konfigurator Peči Keramika — Implementation Overview
 
+The current five-step flow is controlled by `app.js`. Selection rules and summary
+labels live in `configuration.mjs`, validation and delivery in `inquiry.js`.
+See [README.md](README.md) for build, preview generation and Web3Forms settings.
+
+## Historical implementation (seven steps)
+
+The remaining notes document the original CAD exports and the former workflow.
+
 ## Tech Stack
 
 | Layer | Technology |

@@ -3,533 +3,106 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Konfigurator kaminov Peči Keramika za izbor ravnih, vogalnih in tristranskih kaminov."
-    />
+    <meta name="description" content="Izberite tip in izvedbo kamina, oglejte si izris in pošljite povpraševanje ekipi Peči Keramika." />
     <title>Konfigurator kaminov | Peči Keramika</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./styles.css" />
     <script type="module" src="./app.js"></script>
   </head>
   <body>
-    <main class="configurator-shell">
-      <section class="intro-panel" aria-labelledby="page-title">
-        <div>
-          <p class="eyebrow">Peči Keramika konfigurator</p>
-          <h1 id="page-title">Sestavite vaš sanjski kamin</h1>
-          <p class="intro-copy">
-            Začnite z osnovno obliko kamina. Izbira nam pomaga pripraviti
-            primeren izris, svetovanje in naslednje korake projektiranja.
-          </p>
-        </div>
-
-      </section>
-
-      <section class="selection-panel" aria-labelledby="selection-title" data-step="fireplace-type">
-        <div class="section-heading">
-          <p class="eyebrow">Osnovna izvedba</p>
-          <h2 id="selection-title">Kateri kamin želite?</h2>
-        </div>
-
-        <div class="fireplace-grid" role="radiogroup" aria-label="Tip kamina">
-          <button class="fireplace-card" type="button" role="radio" aria-checked="true" data-fireplace="ravni">
-            <span class="image-wrap">
-              <img src="./kamini/ravni.jpg" alt="Ravni kamin s frontalnim steklom" />
-            </span>
-            <span class="card-content">
-              <span class="card-kicker">Klasična izbira</span>
-              <span class="card-title">Ravni kamin</span>
-              <span class="card-description">Frontalni pogled na ogenj za čiste, umirjene linije prostora.</span>
-            </span>
+    <header>
+      <div class="bar">
+        <img src="/peci-keramika.svg" alt="Peči Keramika" width="207" height="24" />
+        <span>Konfigurator kaminov</span>
+        <a href="https://peci-keramika.si/kontakt" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.5a9.5 9.5 0 0 1-10 9.3 11 11 0 0 1-4.7-1L2 21l1.5-5A9.2 9.2 0 0 1 2 11.5a10 9.3 0 0 1 20 0Z"/><path d="M8 10h8m-8 4h5"/></svg>
+          Potrebujete pomoč?
+        </a>
+      </div>
+    </header>
+    <main>
+      <nav aria-label="Koraki konfiguracije"></nav>
+      <div class="workspace">
+        <section class="scene" aria-label="Predogled kamina">
+          <img id="preview" alt="" fetchpriority="high" />
+          <button type="button" class="expand" aria-label="Povečaj predogled" title="Povečaj predogled">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg>
           </button>
+          <div class="caption"><strong id="model"></strong><span id="finish"></span></div>
+          <div id="image-error" hidden>Predogleda ni bilo mogoče naložiti. <button type="button">Poskusi znova</button></div>
+        </section>
 
-          <button class="fireplace-card" type="button" role="radio" aria-checked="false" data-fireplace="vogalni">
-            <span class="image-wrap">
-              <img src="./kamini/vogalni.jpg" alt="Vogalni kamin z odprtim pogledom z dveh strani" />
-            </span>
-            <span class="card-content">
-              <span class="card-kicker">Za odprte tlorise</span>
-              <span class="card-title">Vogalni kamin</span>
-              <span class="card-description">Ogenj poudari stik dveh sten in ustvari širši pogled v prostoru.</span>
-            </span>
-          </button>
-
-          <button class="fireplace-card" type="button" role="radio" aria-checked="false" data-fireplace="tristranski">
-            <span class="image-wrap">
-              <img src="./kamini/tristranski.jpg" alt="Tristranski kamin z večstranskim pogledom na ogenj" />
-            </span>
-            <span class="card-content">
-              <span class="card-kicker">Največ vidnosti</span>
-              <span class="card-title">Tristranski kamin</span>
-              <span class="card-description">Primeren za izrazit osrednji element z večstranskim pogledom na plamen.</span>
-            </span>
-          </button>
-        </div>
-      </section>
-
-      <section class="selection-panel is-hidden" aria-labelledby="shape-title" data-step="ravni-shape">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Ravni kamin</p>
-            <h2 id="shape-title">Izberite obliko ravnega kamina</h2>
-          </div>
-          <button class="secondary-action" type="button" data-back-to-types>Spremeni tip kamina</button>
-        </div>
-
-        <div class="room-configurator">
-          <div class="room-preview" aria-label="Predogled ravnega kamina v sobi">
-            <img class="room-image" src="./layers/soba.png" alt="Soba za predogled izbrane oblike kamina" />
-            <img
-              class="fireplace-overlay"
-              src="./ravni/oblika/enostaven.png"
-              alt=""
-              aria-hidden="true"
-              data-fireplace-overlay
-            />
-          </div>
-
-          <div class="shape-options" role="radiogroup" aria-label="Oblika ravnega kamina">
-            <button class="shape-card" type="button" role="radio" aria-checked="true" data-shape="osnovni">
-              <span class="shape-title">Osnovni</span>
-              <span class="shape-description">Čista ravna izvedba brez dodatne police.</span>
-            </button>
-
-            <button class="shape-card" type="button" role="radio" aria-checked="false" data-shape="polica">
-              <span class="shape-title">S polico</span>
-              <span class="shape-description">Ravni kamin z dodano uporabno in vizualno polico.</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section class="selection-panel is-hidden" aria-labelledby="vstavek-title" data-step="ravni-vstavek">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Ravni kamin</p>
-            <h2 id="vstavek-title">Izberite vstavek</h2>
-          </div>
-          <button class="secondary-action" type="button" data-back-to-shape>Spremeni obliko kamina</button>
-        </div>
-
-        <div class="room-configurator">
-          <div class="room-preview" aria-label="Predogled vstavka v kaminu">
-            <img class="room-image" src="./layers/soba.png" alt="Soba za predogled izbranega vstavka" />
-            <img class="fireplace-overlay" src="./ravni/oblika/enostaven.png" alt="" aria-hidden="true" data-shape-overlay />
-            <img class="fireplace-overlay" src="./ravni/vstavek/vstavek.png" alt="" aria-hidden="true" data-vstavek-overlay />
-          </div>
-
-          <div class="shape-options" role="radiogroup" aria-label="Vstavek kamina">
-            <button class="shape-card" type="button" role="radio" aria-checked="true" data-vstavek="standardni">
-              <span class="shape-title">Standardni vstavek</span>
-              <span class="shape-description">Klasični vstavek za ravni kamin.</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section class="selection-panel is-hidden" aria-labelledby="drva-title" data-step="ravni-drva">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Ravni kamin</p>
-            <h2 id="drva-title">Položaj drv</h2>
-          </div>
-          <button class="secondary-action" type="button" data-back-to-resetki>Spremeni zračnike</button>
-        </div>
-
-        <div class="room-configurator">
-          <div class="room-preview" aria-label="Predogled položaja drv v kaminu">
-            <img class="room-image" src="./layers/soba.png" alt="" />
-            <img class="fireplace-overlay" src="" alt="" aria-hidden="true" data-drva-shape-overlay />
-            <img class="fireplace-overlay" src="" alt="" aria-hidden="true" data-drva-vstavek-overlay />
-            <img class="fireplace-overlay is-hidden" src="./ravni/resetki/zračnika.png" alt="" aria-hidden="true" data-drva-resetki-overlay />
-            <img class="fireplace-overlay is-hidden" src="" alt="" aria-hidden="true" data-drva-overlay />
-          </div>
-
-          <div class="shape-options" role="radiogroup" aria-label="Položaj drv">
-            <button class="shape-card" type="button" role="radio" aria-checked="false" data-drva="desno">
-              <span class="shape-title">Drva desno</span>
-              <span class="shape-description">Drva so nameščena na desni strani kamina.</span>
-            </button>
-            <button class="shape-card" type="button" role="radio" aria-checked="false" data-drva="levo">
-              <span class="shape-title">Drva levo</span>
-              <span class="shape-description">Drva so nameščena na levi strani kamina.</span>
-            </button>
-            <button class="shape-card" type="button" role="radio" aria-checked="false" data-drva="spodaj">
-              <span class="shape-title">Drva spodaj</span>
-              <span class="shape-description">Drva so nameščena spodaj v kaminu.</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section class="selection-panel is-hidden" aria-labelledby="resetki-title" data-step="ravni-resetki">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Ravni kamin</p>
-            <h2 id="resetki-title">Izbira zračnikov</h2>
-          </div>
-          <button class="secondary-action" type="button" data-back-to-vstavek>Spremeni vstavek</button>
-        </div>
-
-        <div class="room-configurator">
-          <div class="room-preview" aria-label="Predogled zračnikov v kaminu">
-            <img class="room-image" src="./layers/soba.png" alt="" />
-            <img class="fireplace-overlay" src="" alt="" aria-hidden="true" data-resetki-shape-overlay />
-            <img class="fireplace-overlay" src="" alt="" aria-hidden="true" data-resetki-vstavek-overlay />
-            <img class="fireplace-overlay is-hidden" src="./ravni/resetki/zračnika.png" alt="" aria-hidden="true" data-resetki-overlay />
-          </div>
-
-          <div class="shape-options" role="radiogroup" aria-label="Izbira zračnikov">
-            <button class="shape-card" type="button" role="radio" aria-checked="false" data-resetki="brez">
-              <span class="shape-title">Brez zračnikov</span>
-              <span class="shape-description">Čista površina brez vidnih rešetk.</span>
-            </button>
-            <button class="shape-card" type="button" role="radio" aria-checked="false" data-resetki="z-zracniki">
-              <span class="shape-title">Z zračniki</span>
-              <span class="shape-description">Vidni prezračevalni rešetki na kaminu.</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section class="selection-panel is-hidden" aria-labelledby="tristranski-oblika-title" data-step="tristranski-oblika">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Tristranski kamin</p>
-            <h2 id="tristranski-oblika-title">Predogled tristranskega kamina</h2>
-          </div>
-          <button class="secondary-action" type="button" data-back-to-types-from-tristranski>Spremeni tip kamina</button>
-        </div>
-
-        <div class="room-configurator">
-          <div class="room-preview is-single" aria-label="Predogled tristranskega kamina">
-            <img class="fireplace-overlay is-static" src="./tristranski/oblika/a0d3da1f-4c43-4739-80ed-1fbab3633ff6.png" alt="" aria-hidden="true" data-tristranski-oblika-preview />
-          </div>
-
-          <div class="shape-options" role="radiogroup" aria-label="Oblika tristranskega kamina">
-            <button class="shape-card" type="button" role="radio" aria-checked="true" data-tristranski-oblika="osnovna">
-              <span class="shape-title">Osnovna</span>
-              <span class="shape-description">Tristranska izvedba z večstranskim pogledom na plamen.</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section class="selection-panel is-hidden" aria-labelledby="tristranski-vstavek-title" data-step="tristranski-vstavek">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Tristranski kamin</p>
-            <h2 id="tristranski-vstavek-title">Izberite vstavek</h2>
-          </div>
-          <button class="secondary-action" type="button" data-back-to-tristranski-oblika>Spremeni obliko kamina</button>
-        </div>
-
-        <div class="room-configurator">
-          <div class="room-preview is-single" aria-label="Predogled vstavka v tristranskem kaminu">
-            <img class="fireplace-overlay is-static" src="./tristranski/vstavek/standarden_vstavek.png" alt="" aria-hidden="true" data-tristranski-vstavek-preview />
-          </div>
-
-          <div class="shape-options" role="radiogroup" aria-label="Vstavek tristranskega kamina">
-            <button class="shape-card" type="button" role="radio" aria-checked="true" data-tristranski-vstavek="standardni">
-              <span class="shape-title">Standardni vstavek</span>
-              <span class="shape-description">Klasični vstavek za tristranski kamin.</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section class="selection-panel is-hidden" aria-labelledby="tristranski-zracniki-title" data-step="tristranski-zracniki">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Tristranski kamin</p>
-            <h2 id="tristranski-zracniki-title">Izbira zračnikov</h2>
-          </div>
-          <button class="secondary-action" type="button" data-back-to-tristranski-vstavek>Spremeni vstavek</button>
-        </div>
-
-        <div class="room-configurator">
-          <div class="room-preview is-single" aria-label="Predogled zračnikov v tristranskem kaminu">
-            <img class="fireplace-overlay is-static" src="./tristranski/vstavek/standarden_vstavek.png" alt="" aria-hidden="true" data-tristranski-zracniki-preview />
-          </div>
-
-          <div class="shape-options" role="radiogroup" aria-label="Izbira zračnikov">
-            <button class="shape-card" type="button" role="radio" aria-checked="false" data-tristranski-zracniki="brez">
-              <span class="shape-title">Brez zračnikov</span>
-              <span class="shape-description">Čista površina brez vidnih rešetk.</span>
-            </button>
-            <button class="shape-card" type="button" role="radio" aria-checked="false" data-tristranski-zracniki="z-zracniki">
-              <span class="shape-title">Z zračniki</span>
-              <span class="shape-description">Vidni prezračevalni rešetki na kaminu.</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section class="selection-panel is-hidden" aria-labelledby="tristranski-drva-title" data-step="tristranski-drva">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Tristranski kamin</p>
-            <h2 id="tristranski-drva-title">Položaj drv</h2>
-          </div>
-          <button class="secondary-action" type="button" data-back-to-tristranski-zracniki>Spremeni zračnike</button>
-        </div>
-
-        <div class="room-configurator">
-          <div class="room-preview is-single" aria-label="Predogled položaja drv v tristranskem kaminu">
-            <img class="fireplace-overlay is-static" src="" alt="" aria-hidden="true" data-tristranski-drva-preview />
-          </div>
-
-          <div class="shape-options" role="radiogroup" aria-label="Položaj drv">
-            <button class="shape-card" type="button" role="radio" aria-checked="false" data-tristranski-drva="desno">
-              <span class="shape-title">Drva desno</span>
-              <span class="shape-description">Drva so nameščena na desni strani kamina.</span>
-            </button>
-            <button class="shape-card" type="button" role="radio" aria-checked="false" data-tristranski-drva="levo">
-              <span class="shape-title">Drva levo</span>
-              <span class="shape-description">Drva so nameščena na levi strani kamina.</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section class="selection-panel is-hidden" aria-labelledby="vogalni-shape-title" data-step="vogalni-shape">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Vogalni kamin</p>
-            <h2 id="vogalni-shape-title">Izberite obliko vogalnega kamina</h2>
-          </div>
-          <button class="secondary-action" type="button" data-back-to-types-from-vogalni>Spremeni tip kamina</button>
-        </div>
-
-        <div class="room-configurator">
-          <div class="room-preview is-single" aria-label="Predogled oblike vogalnega kamina">
-            <img class="fireplace-overlay is-static" src="./vogalni/oblika/osnovna.png" alt="" aria-hidden="true" data-vogalni-shape-preview />
-          </div>
-
-          <div class="shape-options" role="radiogroup" aria-label="Oblika vogalnega kamina">
-            <button class="shape-card" type="button" role="radio" aria-checked="true" data-vogalni-shape="osnovna">
-              <span class="shape-title">Osnovna</span>
-              <span class="shape-description">Čista vogalna izvedba brez dodatne police.</span>
-            </button>
-            <button class="shape-card" type="button" role="radio" aria-checked="false" data-vogalni-shape="polica">
-              <span class="shape-title">S polico</span>
-              <span class="shape-description">Vogalni kamin z dodano polico.</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section class="selection-panel is-hidden" aria-labelledby="vogalni-vstavek-title" data-step="vogalni-vstavek">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Vogalni kamin</p>
-            <h2 id="vogalni-vstavek-title">Izberite vstavek</h2>
-          </div>
-          <button class="secondary-action" type="button" data-back-to-vogalni-shape>Spremeni obliko kamina</button>
-        </div>
-
-        <div class="room-configurator">
-          <div class="room-preview is-single" aria-label="Predogled vstavka v vogalnem kaminu">
-            <img class="fireplace-overlay is-static" src="" alt="" aria-hidden="true" data-vogalni-vstavek-preview />
-          </div>
-
-          <div class="shape-options" role="radiogroup" aria-label="Vstavek vogalnega kamina">
-            <button class="shape-card" type="button" role="radio" aria-checked="true" data-vogalni-vstavek="standardni">
-              <span class="shape-title">Standardni vstavek</span>
-              <span class="shape-description">Klasični vstavek za vogalni kamin.</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section class="selection-panel is-hidden" aria-labelledby="vogalni-resetki-title" data-step="vogalni-resetki">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Vogalni kamin</p>
-            <h2 id="vogalni-resetki-title">Izbira zračnikov</h2>
-          </div>
-          <button class="secondary-action" type="button" data-back-to-vogalni-vstavek>Spremeni vstavek</button>
-        </div>
-
-        <div class="room-configurator">
-          <div class="room-preview is-single" aria-label="Predogled zračnikov v vogalnem kaminu">
-            <img class="fireplace-overlay is-static" src="" alt="" aria-hidden="true" data-vogalni-resetki-preview />
-          </div>
-
-          <div class="shape-options" role="radiogroup" aria-label="Izbira zračnikov">
-            <button class="shape-card" type="button" role="radio" aria-checked="false" data-vogalni-resetki="brez">
-              <span class="shape-title">Brez zračnikov</span>
-              <span class="shape-description">Čista površina brez vidnih rešetk.</span>
-            </button>
-            <button class="shape-card" type="button" role="radio" aria-checked="false" data-vogalni-resetki="z-zracniki">
-              <span class="shape-title">Z zračniki</span>
-              <span class="shape-description">Vidni prezračevalni rešetki na kaminu.</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section class="selection-panel is-hidden" aria-labelledby="vogalni-drva-title" data-step="vogalni-drva">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Vogalni kamin</p>
-            <h2 id="vogalni-drva-title">Položaj drv</h2>
-          </div>
-          <button class="secondary-action" type="button" data-back-to-vogalni-resetki>Spremeni zračnike</button>
-        </div>
-
-        <div class="room-configurator">
-          <div class="room-preview is-single" aria-label="Predogled položaja drv v vogalnem kaminu">
-            <img class="fireplace-overlay is-static" src="" alt="" aria-hidden="true" data-vogalni-drva-preview />
-          </div>
-
-          <div class="shape-options" role="radiogroup" aria-label="Položaj drv">
-            <button class="shape-card" type="button" role="radio" aria-checked="false" data-vogalni-drva="desno">
-              <span class="shape-title">Drva desno</span>
-              <span class="shape-description">Drva so nameščena na desni strani kamina.</span>
-            </button>
-            <button class="shape-card" type="button" role="radio" aria-checked="false" data-vogalni-drva="levo">
-              <span class="shape-title">Drva levo</span>
-              <span class="shape-description">Drva so nameščena na levi strani kamina.</span>
-            </button>
-            <button class="shape-card" type="button" role="radio" aria-checked="false" data-vogalni-drva="spodaj" data-vogalni-drva-spodaj>
-              <span class="shape-title">Drva spodaj</span>
-              <span class="shape-description">Drva so nameščena spodaj v kaminu.</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section class="selection-panel is-hidden" aria-labelledby="mere-title" data-step="mere-prostora">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow" data-mere-eyebrow>Kamin</p>
-            <h2 id="mere-title">Mere prostora in vaši podatki</h2>
-          </div>
-          <button class="secondary-action" type="button" data-back-to-drva>Spremeni položaj drv</button>
-        </div>
-
-        <form class="mere-form" novalidate data-mere-form>
-          <fieldset class="form-block">
-            <legend class="form-legend">Mere prostora</legend>
-            <div class="form-grid">
-              <label class="form-field">
-                <span class="form-label">Širina prostora (cm) <em>*</em></span>
-                <input type="number" name="sirinaProstora" min="50" max="3000" step="1" inputmode="numeric" required />
+        <form id="config" method="post" novalidate>
+          <p id="count"></p>
+          <h1 tabindex="-1"></h1>
+          <p id="guide"></p>
+          <div id="choices"></div>
+          <section id="room" hidden>
+            <label class="unknown"><input name="unknown" type="checkbox" />Mer še ne poznam</label>
+            <fieldset class="fields" id="dimensions">
+              <label>Širina prostora (cm) *
+                <input type="number" name="sirinaProstora" min="50" max="3000" step="1" inputmode="numeric" required placeholder="npr. 400" />
               </label>
-              <label class="form-field">
-                <span class="form-label">Dolžina prostora (cm) <em>*</em></span>
-                <input type="number" name="dolzinaProstora" min="50" max="3000" step="1" inputmode="numeric" required />
+              <label>Dolžina prostora (cm) *
+                <input type="number" name="dolzinaProstora" min="50" max="3000" step="1" inputmode="numeric" required placeholder="npr. 500" />
               </label>
-              <label class="form-field">
-                <span class="form-label">Višina prostora (cm) <em>*</em></span>
-                <input type="number" name="visinaProstora" min="150" max="900" step="1" inputmode="numeric" required />
+              <label>Višina prostora (cm) *
+                <input type="number" name="visinaProstora" min="150" max="900" step="1" inputmode="numeric" required placeholder="npr. 250" />
               </label>
-              <label class="form-field">
-                <span class="form-label">Širina stene za kamin (cm)</span>
+              <label>Širina stene (cm)
                 <input type="number" name="sirinaStene" min="20" max="3000" step="1" inputmode="numeric" />
               </label>
-              <label class="form-field">
-                <span class="form-label">Obstoječi dimnik</span>
-                <select name="dimnik">
-                  <option value="Ne vem">Ne vem</option>
-                  <option value="Da, dimnik obstaja">Da, dimnik obstaja</option>
-                  <option value="Ne, dimnika ni">Ne, dimnika ni</option>
-                </select>
+            </fieldset>
+            <div class="fields">
+              <label>Obstoječi dimnik
+                <select name="dimnik"><option>Ne vem</option><option>Da</option><option>Ne</option></select>
               </label>
-              <label class="form-field">
-                <span class="form-label">Želeni rok izvedbe</span>
-                <select name="rok">
-                  <option value="Ni določeno">Ni določeno</option>
-                  <option value="Čim prej">Čim prej</option>
-                  <option value="V 3 mesecih">V 3 mesecih</option>
-                  <option value="V 6 mesecih">V 6 mesecih</option>
-                  <option value="Kasneje">Kasneje</option>
-                </select>
+              <label>Želeni rok izvedbe
+                <select name="rok"><option>Ni določeno</option><option>Čim prej</option><option>V 3 mesecih</option><option>V 6 mesecih</option><option>Kasneje</option></select>
+              </label>
+              <label class="full">Kraj montaže<input name="kraj" autocomplete="address-level2" maxlength="100" /></label>
+            </div>
+          </section>
+          <section id="inquiry" hidden>
+            <div class="fields">
+              <label class="full">Ime in priimek *<input name="ime" autocomplete="name" required maxlength="100" /></label>
+              <label>E-pošta *<input type="email" name="epasta" autocomplete="email" required maxlength="254" /></label>
+              <label>Telefon<input type="tel" name="telefon" autocomplete="tel" maxlength="40" /></label>
+              <label class="full">Opombe<textarea rows="2" name="opombe" maxlength="1500" placeholder="Posebne želje ali vprašanja"></textarea></label>
+              <label id="upload" class="full" hidden>Fotografija ali tloris (JPG, PNG, PDF do 5 MB)
+                <input type="file" name="attachment" accept="image/jpeg,image/png,application/pdf" disabled />
               </label>
             </div>
-          </fieldset>
-
-          <fieldset class="form-block">
-            <legend class="form-legend">Vaši podatki</legend>
-            <div class="form-grid">
-              <label class="form-field">
-                <span class="form-label">Ime in priimek <em>*</em></span>
-                <input type="text" name="ime" autocomplete="name" required />
-              </label>
-              <label class="form-field">
-                <span class="form-label">E-pošta <em>*</em></span>
-                <input type="email" name="epasta" autocomplete="email" required />
-              </label>
-              <label class="form-field">
-                <span class="form-label">Telefon</span>
-                <input type="tel" name="telefon" autocomplete="tel" />
-              </label>
-              <label class="form-field">
-                <span class="form-label">Kraj montaže</span>
-                <input type="text" name="kraj" autocomplete="address-level2" />
-              </label>
-            </div>
-            <label class="form-field is-wide">
-              <span class="form-label">Opombe</span>
-              <textarea name="opombe" rows="3" placeholder="Posebne želje, obstoječe stanje, dostop do prostora ..."></textarea>
-            </label>
-          </fieldset>
-
-          <p class="form-error is-hidden" role="alert" data-mere-error></p>
+            <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off" />
+            <details class="privacy">
+              <summary>Kako uporabljamo vaše podatke?</summary>
+              <p>Peči Keramika prejme vaše podatke in izbrano konfiguracijo za pripravo ponudbe in stik z vami. Za posredovanje obrazca uporabljamo storitev <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms</a>. Za vprašanja o podatkih <a href="https://peci-keramika.si/kontakt" target="_blank" rel="noopener">nas kontaktirajte</a>.</p>
+            </details>
+          </section>
+          <details id="summary">
+            <summary>Vaša konfiguracija</summary>
+            <dl></dl>
+          </details>
+          <p id="notice" role="alert" hidden tabindex="-1"></p>
+          <div class="actions">
+            <button type="button" id="back" aria-label="Nazaj">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+            </button>
+            <button type="submit" class="primary" data-next-step>
+              <span></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </button>
+          </div>
         </form>
-      </section>
-
-      <section class="selection-panel is-hidden" aria-labelledby="ponudba-title" data-step="ponudba">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Zaključek</p>
-            <h2 id="ponudba-title">Vaša ponudba</h2>
-          </div>
-          <button class="secondary-action" type="button" data-back-to-mere>Spremeni mere in podatke</button>
-        </div>
-
-        <div class="ponudba-layout">
-          <div class="ponudba-preview">
-            <img src="" alt="Predogled izbrane konfiguracije kamina" data-ponudba-preview />
-          </div>
-
-          <div class="ponudba-recap">
-            <h3 class="recap-heading">Izbrana konfiguracija</h3>
-            <dl class="recap-list" data-recap-konfiguracija></dl>
-
-            <h3 class="recap-heading">Mere prostora</h3>
-            <dl class="recap-list" data-recap-mere></dl>
-
-            <h3 class="recap-heading">Kontaktni podatki</h3>
-            <dl class="recap-list" data-recap-kontakt></dl>
-
-            <p class="ponudba-note">
-              Povpraševanje pošljemo na <strong>zan.colnar@peci-keramika.si</strong>. Ceno pripravimo
-              ročno glede na izbrano izvedbo in mere prostora ter vam jo posredujemo po e-pošti.
-            </p>
-
-            <p class="form-status is-hidden" role="status" data-ponudba-status></p>
-          </div>
-        </div>
-      </section>
-
-      <aside class="summary-panel" aria-live="polite">
-        <div>
-          <p class="eyebrow">Vaša izbira</p>
-          <h2 id="selected-title">Ravni kamin</h2>
-          <p id="selected-description">
-            Frontalni pogled na ogenj za čiste, umirjene linije prostora.
-          </p>
-        </div>
-        <button class="primary-action" type="button" data-next-step>Nadaljuj na obliko kamina</button>
-      </aside>
+      </div>
     </main>
+    <dialog aria-label="Povečan predogled kamina">
+      <img alt="" />
+      <button type="button" class="expand" aria-label="Zapri predogled">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg>
+      </button>
+    </dialog>
   </body>
 </html>
