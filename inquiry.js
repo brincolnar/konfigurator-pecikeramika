@@ -1,4 +1,4 @@
-import { preview, roomSummary, summary } from "./configuration.mjs";
+import { previewLink, roomSummary, summary } from "./configuration.mjs";
 
 const key = import.meta.env.PK_WEB3FORMS_KEY?.trim();
 const recipient = "zan.colnar@peci-keramika.si";
@@ -55,7 +55,7 @@ export function clearError(field) {
 export function inquiry(config, data) {
   const details = {
     ...summary(config),
-    Predogled: new URL(preview(config), location.origin).href,
+    Predogled: previewLink(config, location.origin),
     ...roomSummary(data),
     "Ime in priimek": data.ime,
     "E-pošta": data.epasta,
